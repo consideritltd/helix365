@@ -1,0 +1,214 @@
+<div style="font-family: Rubik, system-ui, sans-serif; color: #14112B; background: #FFFFFF; width: 100%">
+
+<section style="background: #14112B; color: #FFFFFF; padding: 0 24px 96px">
+<div style="max-width: 1200px; margin: 0 auto">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg width="26" height="42" viewBox="0 0 40 64" fill="none" aria-hidden="true"><path d="M15 21h10M13 27h14M13 37h14M15 43h10" stroke="#8C84B8" stroke-width="3" stroke-linecap="round"></path><path d="M8 4C8 15 32 17 32 32S8 49 8 60" stroke="#5B3FD9" stroke-width="5.5" stroke-linecap="round"></path><path d="M32 4C32 15 8 17 8 32S32 49 32 60" stroke="#2BD9A0" stroke-width="5.5" stroke-linecap="round"></path><path d="M24 44.5C14 49 8 53 8 60" stroke="#5B3FD9" stroke-width="5.5" stroke-linecap="round"></path></svg>
+<span style="font-weight: 700; font-size: 26px; letter-spacing: -0.01em">Helix<span style="color: #9A86FF; font-weight: 400"> 365</span></span>
+<span style="font-size: 13px; color: #A9A3C9; border-left: 1px solid #2E2852; padding-left: 12px">Powered by Consider IT</span>
+</div>
+<a href="#signup" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid #9A86FF; color: #FFFFFF; font-weight: 500; font-size: 15px; text-decoration: none">Join the waitlist</a>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; padding-top: 56px">
+<div style="flex: 1 1 520px; min-width: 0">
+<div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #241F45; color: #9A86FF; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Coming soon<span style="width: 1px; height: 14px; background: #3D3666"></span>Launching 6 January 2027</div>
+<h1 style="margin: 24px 0 0; font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">See how secure your Microsoft 365 is.</h1>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #CFCAE6; max-width: 560px">Compare it to the baseline and improve it every day of the year. Helix 365 is a security platform for IT managers: sign in to your own portal, see what needs fixing first, and show your board real progress month on month.</p>
+<div style="margin-top: 36px; display: flex; gap: 16px; align-items: flex-start; padding: 20px 24px; border-radius: 12px; background: #5B3FD9; color: #FFFFFF; max-width: 560px; box-sizing: border-box">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"></path></svg>
+<div>
+<div style="font-weight: 700; font-size: 18px">Founding offer: early access, 3 months free</div>
+<div style="font-size: 15px; line-height: 1.5; margin-top: 4px">The first 10 organisations to sign up get access to Helix 365 straight away, before launch, and their first 3 months free.</div>
+</div>
+</div>
+</div>
+
+<div id="signup" style="flex: 1 1 400px; min-width: 0; max-width: 480px; background: #FFFFFF; color: #14112B; border-radius: 16px; padding: 32px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(0,0,0,0.35)">
+{{ form:waitlist redirect="/#signup" error_redirect="/#signup" id="signup-form" }}
+{{ if success }}
+<div style="padding: 24px 0; text-align: center">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0B7A57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Success"><circle cx="12" cy="12" r="10"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+<h2 style="margin: 16px 0 0; font-size: 26px; font-weight: 700">You are on the list</h2>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5E5A75">Thanks for registering. If you are one of the first 10, we will send your sign-up link and setup guide straight away and your first 3 months are on us. Everyone else will receive theirs on 6 January 2027.</p>
+</div>
+<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'waitlist_signup'});</script>
+{{ else }}
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">Join the waitlist</h2>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5E5A75">Register now and we will email your sign-up link and setup guide on launch day. The first 10 to register get access straight away, free for 3 months.</p>
+{{ if errors }}
+<div role="alert" style="margin-top: 20px; padding: 14px 16px; border-radius: 8px; background: #FDECEC; color: #B42A35; font-size: 14px; line-height: 1.5">
+<strong style="font-weight: 500">Please check the form:</strong>
+<ul style="margin: 6px 0 0; padding-left: 18px">{{ errors }}<li>{{ value }}</li>{{ /errors }}</ul>
+</div>
+{{ /if }}
+<div style="display: flex; flex-direction: column; gap: 16px; margin-top: 24px">
+<div style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden" aria-hidden="true"><label>Leave this field empty<input type="text" name="{{ honeypot }}" tabindex="-1" autocomplete="off"></label></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">First name<input required name="first_name" value="{{ old:first_name }}" autocomplete="given-name" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
+<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Last name<input required name="last_name" value="{{ old:last_name }}" autocomplete="family-name" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Work email<input required type="email" name="email" value="{{ old:email }}" autocomplete="email" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Company<input required name="company" value="{{ old:company }}" autocomplete="organization" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
+<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Job title<input name="job_title" value="{{ old:job_title }}" autocomplete="organization-title" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Microsoft 365 users
+<select required name="users" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B; background: #FFFFFF">
+<option value="">Select</option><option>1 to 25</option><option>26 to 100</option><option>101 to 250</option><option>251 to 500</option><option>500+</option>
+</select></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #5E5A75"><input required type="checkbox" name="consent" value="1" style="width: 18px; height: 18px; margin: 2px 0 0; flex: none">I agree to Consider IT contacting me about Helix 365 and processing my details in line with the <a href="https://considerit.com/privacy-policy/" style="color: #5B3FD9">privacy policy</a>.</label>
+<button type="submit" style="min-height: 52px; border: 0; border-radius: 8px; background: #5B3FD9; color: #FFFFFF; font-size: 17px; font-weight: 500; cursor: pointer; font-family: inherit">Join the waitlist</button>
+<p style="margin: 0; font-size: 13px; color: #5E5A75; text-align: center">No payment details needed. Takes under a minute.</p>
+</div>
+{{ /if }}
+{{ /form:waitlist }}
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 112px 24px; background: #F4F3FA">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0">
+<div style="font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #5B3FD9">Why Helix 365</div>
+<h2 style="margin: 12px 0 0; font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Progress you can show the board.</h2>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #5E5A75">Your board does not want a list of settings. They want to know if the business is safer than it was last quarter. Helix 365 gives you the evidence, in plain English, every month.</p>
+<ul style="list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-direction: column; gap: 16px">
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 17px; line-height: 1.5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B3FD9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span><strong style="font-weight: 500">See where you started.</strong> Your first report sets the benchmark.</span></li>
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 17px; line-height: 1.5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B3FD9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span><strong style="font-weight: 500">Show what has improved.</strong> Track your progress against it month on month.</span></li>
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 17px; line-height: 1.5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B3FD9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span><strong style="font-weight: 500">Justify the investment.</strong> Clear evidence that your security spend and effort are paying off.</span></li>
+</ul>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: flex-end"><span style="padding: 4px 12px; border-radius: 999px; border: 1px dashed #CFCBE0; color: #5E5A75; font-size: 13px; font-weight: 500; background: #FFFFFF">Sample data</span></div>
+<div style="background: #14112B; color: #FFFFFF; border-radius: 16px; padding: 28px; display: flex; align-items: center; gap: 24px">
+<svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="Helix score 78 out of 100"><circle cx="52" cy="52" r="42" fill="none" stroke="#2E2852" stroke-width="12"></circle><circle cx="52" cy="52" r="42" fill="none" stroke="#2BD9A0" stroke-width="12" stroke-linecap="round" stroke-dasharray="206 264" transform="rotate(-90 52 52)"></circle><text x="52" y="62" text-anchor="middle" font-family="Rubik, sans-serif" font-size="30" font-weight="500" fill="#FFFFFF">78</text></svg>
+<div><div style="font-size: 14px; color: #A9A3C9">Helix score</div><div style="margin-top: 2px; font-size: 26px; font-weight: 700">Good</div><div style="margin-top: 4px; font-size: 15px; color: #2BD9A0; font-weight: 500">Up 6 this month</div></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E0EE; border-radius: 16px; padding: 28px">
+<div style="font-size: 20px; font-weight: 700">Against our baseline</div>
+<div style="margin-top: 4px; font-size: 14px; color: #5E5A75">Your tenant vs the Consider IT recommended baseline</div>
+<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 16px">
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 500"><span>Identity</span><span>92%</span></div><div style="margin-top: 8px; height: 8px; border-radius: 4px; background: #E2E0EE"><div style="width: 92%; height: 8px; border-radius: 4px; background: #5B3FD9"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 500"><span>Email</span><span>74%</span></div><div style="margin-top: 8px; height: 8px; border-radius: 4px; background: #E2E0EE"><div style="width: 74%; height: 8px; border-radius: 4px; background: #5B3FD9"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 500"><span>Devices</span><span>61%</span></div><div style="margin-top: 8px; height: 8px; border-radius: 4px; background: #E2E0EE"><div style="width: 61%; height: 8px; border-radius: 4px; background: #5B3FD9"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 500"><span>Data and sharing</span><span>80%</span></div><div style="margin-top: 8px; height: 8px; border-radius: 4px; background: #E2E0EE"><div style="width: 80%; height: 8px; border-radius: 4px; background: #5B3FD9"></div></div></div>
+</div>
+</div>
+<div style="padding: 16px 20px; border-radius: 12px; background: #2BD9A0; color: #14112B; font-size: 15px; font-weight: 500; line-height: 1.5">The update your board actually wants: we are more secure than when we started, and here is the proof.</div>
+</div>
+</div>
+</section>
+
+
+<section style="padding: 96px 24px; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #5B3FD9">What Helix 365 checks</div>
+<h2 style="margin: 12px 0 0; font-size: 40px; line-height: 1.15; font-weight: 700; max-width: 720px">Five areas where Microsoft 365 setups most often fall short</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 48px">
+<div style="padding: 28px; border-radius: 12px; background: #F4F3FA">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5B3FD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+<h3 style="margin: 16px 0 0; font-size: 19px; font-weight: 500">Security and best practice</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5E5A75">Your tenant benchmarked against industry standards to surface risks and misconfigurations.</p>
+</div>
+<div style="padding: 28px; border-radius: 12px; background: #F4F3FA">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5B3FD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg>
+<h3 style="margin: 16px 0 0; font-size: 19px; font-weight: 500">Identity and access</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5E5A75">MFA, conditional access and identity controls checked for gaps attackers exploit.</p>
+</div>
+<div style="padding: 28px; border-radius: 12px; background: #F4F3FA">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5B3FD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+<h3 style="margin: 16px 0 0; font-size: 19px; font-weight: 500">Devices</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5E5A75">How devices are managed, secured and kept compliant with modern workplace standards.</p>
+</div>
+<div style="padding: 28px; border-radius: 12px; background: #F4F3FA">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5B3FD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+<h3 style="margin: 16px 0 0; font-size: 19px; font-weight: 500">Email security</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5E5A75">Anti-phishing, spam filtering and email authentication policies put to the test.</p>
+</div>
+<div style="padding: 28px; border-radius: 12px; background: #F4F3FA">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5B3FD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"></path></svg>
+<h3 style="margin: 16px 0 0; font-size: 19px; font-weight: 500">Performance and licences</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5E5A75">Ways to cut waste, improve efficiency and make sure you are on the right licences.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 24px; background: #F4F3FA">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #5B3FD9">What you get</div>
+<h2 style="margin: 12px 0 0; font-size: 40px; line-height: 1.15; font-weight: 700">Not a one-off audit. A way to keep getting better.</h2>
+<p style="margin: 20px 0 0; font-size: 17px; line-height: 1.65; color: #5E5A75">A one-off review tells you what is wrong once, then leave you to it. Helix 365 shows you where you stand today, what to fix first, and lets you track your progress month on month.</p>
+<div style="margin-top: 28px; display: inline-flex; flex-wrap: wrap; gap: 12px">
+<span style="padding: 10px 16px; border-radius: 999px; background: #14112B; color: #FFFFFF; font-size: 14px; font-weight: 500">£300 a month</span>
+<span style="padding: 10px 16px; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 500">3-month minimum term</span>
+<span style="padding: 10px 16px; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 500">Then rolling month by month</span>
+</div>
+</div>
+<ul style="flex: 1 1 420px; min-width: 0; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 20px">
+<li style="display: flex; gap: 16px; padding: 24px; background: #FFFFFF; border-radius: 12px"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #14112B; color: #9A86FF; display: flex; align-items: center; justify-content: center; font-weight: 700">1</span><div><div style="font-weight: 500; font-size: 17px">A clear, jargon-free report</div><div style="margin-top: 4px; font-size: 15px; line-height: 1.6; color: #5E5A75">Risks, misconfigurations and missed opportunities, explained in plain English.</div></div></li>
+<li style="display: flex; gap: 16px; padding: 24px; background: #FFFFFF; border-radius: 12px"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #14112B; color: #9A86FF; display: flex; align-items: center; justify-content: center; font-weight: 700">2</span><div><div style="font-weight: 500; font-size: 17px">Prioritised recommendations</div><div style="margin-top: 4px; font-size: 15px; line-height: 1.6; color: #5E5A75">Practical actions ranked by impact, ready to start on straight away.</div></div></li>
+<li style="display: flex; gap: 16px; padding: 24px; background: #FFFFFF; border-radius: 12px"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #14112B; color: #9A86FF; display: flex; align-items: center; justify-content: center; font-weight: 700">3</span><div><div style="font-weight: 500; font-size: 17px">Track your progress</div><div style="margin-top: 4px; font-size: 15px; line-height: 1.6; color: #5E5A75">See how your security improves as you work through the fixes, measured against your first report.</div></div></li>
+</ul>
+</div>
+</section>
+
+<section style="padding: 96px 24px; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #5B3FD9">How it works</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; margin-top: 32px">
+<div style="border-top: 3px solid #9A86FF; padding-top: 20px"><div style="font-size: 15px; font-weight: 500; color: #5B3FD9">Step 01</div><h3 style="margin: 8px 0 0; font-size: 22px; font-weight: 500">Register your interest</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5E5A75">Takes under a minute. No payment details, no commitment.</p></div>
+<div style="border-top: 3px solid #9A86FF; padding-top: 20px"><div style="font-size: 15px; font-weight: 500; color: #5B3FD9">Step 02</div><h3 style="margin: 8px 0 0; font-size: 22px; font-weight: 500">Get your sign-up link</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5E5A75">On launch day, 6 January 2027, we email you your sign-up link and a setup guide to get you started.</p></div>
+<div style="border-top: 3px solid #2BD9A0; padding-top: 20px"><div style="font-size: 15px; font-weight: 500; color: #0B7A57">Step 03</div><h3 style="margin: 8px 0 0; font-size: 22px; font-weight: 500">Sign in and start improving</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5E5A75">Log in to your portal, run your first report and work through your prioritised plan, tracking your progress as you go. The first 10 sign-ups get in straight away, free for 3 months.</p></div>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 24px; background: #14112B; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0">
+<div style="font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #9A86FF">Powered by Consider IT</div>
+<h2 style="margin: 12px 0 0; font-size: 40px; line-height: 1.15; font-weight: 700">Built by security specialists, not a box-ticking tool</h2>
+<p style="margin: 20px 0 0; font-size: 17px; line-height: 1.65; color: #CFCAE6">Helix 365 is developed by Consider IT, a cybersecurity-led managed IT provider with offices in Edinburgh, Glasgow and London.</p>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; padding: 36px; border-radius: 16px; background: #FFFFFF; display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: center; justify-content: center">
+<img src="/images/badges/iso-27001.png" alt="ISO 27001 certified" style="height: 96px; max-width: 100%; width: auto; object-fit: contain">
+<img src="/images/badges/crest.png" alt="CREST accredited" style="height: 96px; max-width: 100%; width: auto; object-fit: contain">
+<img src="/images/badges/cyber-essentials.png" alt="Cyber Essentials" style="height: 96px; max-width: 100%; width: auto; object-fit: contain">
+<img src="/images/badges/microsoft-partner.png" alt="Microsoft Partner" style="height: 96px; max-width: 100%; width: auto; object-fit: contain">
+<img src="/images/badges/b-corp.png" alt="Certified B Corporation" style="height: 96px; max-width: 100%; width: auto; object-fit: contain">
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 24px; background: #FFFFFF">
+<div style="max-width: 820px; margin: 0 auto">
+<h2 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 700">Questions</h2>
+<div style="margin-top: 32px; display: flex; flex-direction: column">
+<div style="padding: 24px 0; border-top: 1px solid #E2E0EE"><h3 style="margin: 0; font-size: 19px; font-weight: 500">Who is Helix 365 for?</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #5E5A75">IT managers and IT leads responsible for a Microsoft 365 environment who want an independent, expert view of its security and setup.</p></div>
+<div style="padding: 24px 0; border-top: 1px solid #E2E0EE"><h3 style="margin: 0; font-size: 19px; font-weight: 500">When does it launch?</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #5E5A75">Helix 365 launches on 6 January 2027. Everyone on the waitlist is emailed their sign-up link and setup guide on launch day.</p></div>
+<div style="padding: 24px 0; border-top: 1px solid #E2E0EE"><h3 style="margin: 0; font-size: 19px; font-weight: 500">Do I need to be one of the first 10?</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #5E5A75">The first 10 organisations to join the waitlist get early access straight away, free for 3 months, one per organisation. Everyone else who registers still gets their sign-up link and setup guide on launch day, so it is worth signing up either way.</p></div>
+<div style="padding: 24px 0; border-top: 1px solid #E2E0EE"><h3 style="margin: 0; font-size: 19px; font-weight: 500">How does the subscription work?</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #5E5A75">Helix 365 is a monthly subscription with a 3-month minimum term. After that it rolls on month by month.</p></div>
+<div style="padding: 24px 0; border-top: 1px solid #E2E0EE; border-bottom: 1px solid #E2E0EE"><h3 style="margin: 0; font-size: 19px; font-weight: 500">How much does it cost?</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #5E5A75">£300 a month, with a 3-month minimum term, then rolling month by month.</p></div>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 24px; background: #5B3FD9; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 480px; min-width: 0"><h2 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700">Launching 6 January. Join the waitlist today, and be quick: the first 10 get early access straight away, free for 3 months.</h2></div>
+<a href="#signup" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 8px; background: #FFFFFF; color: #14112B; font-weight: 500; font-size: 17px; text-decoration: none">Join the waitlist</a>
+</div>
+</section>
+
+<footer style="padding: 32px 24px; background: #14112B; color: #A9A3C9; font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between">
+<span>Helix 365 is a product of Consider IT. Edinburgh, Glasgow, London.</span>
+<span style="display: flex; gap: 20px"><a href="https://considerit.com/privacy-policy/">Privacy</a><a href="https://considerit.com/">considerit.com</a></span>
+</div>
+</footer>
+</div>

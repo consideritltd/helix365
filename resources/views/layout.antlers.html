@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helix 365 | Microsoft 365 security, powered by Consider IT</title>
+<meta name="description" content="See how secure your Microsoft 365 is, compare it to the baseline and improve it every day of the year. Launching 6 January 2027. The first 10 sign-ups get early access straight away, free for 3 months.">
+<link rel="canonical" href="{{ config:app.url }}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Helix 365 | Microsoft 365 security, powered by Consider IT">
+<meta property="og:description" content="See how secure your Microsoft 365 is. Join the waitlist: the first 10 sign-ups get early access free for 3 months.">
+<meta property="og:url" content="{{ config:app.url }}/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#14112B}
+a{color:#9A86FF}a:hover{color:#C4B8FF}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif}
+input,select{font-family:inherit}
+html{scroll-behavior:smooth}*{box-sizing:border-box}
+@media (max-width:640px){h1{font-size:40px!important}h2{font-size:30px!important}}
+</style>
+{{ if config:helix.gtm_id }}
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ config:helix.gtm_id }}');</script>
+{{ /if }}
+</head>
+<body>
+{{ if config:helix.gtm_id }}<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ config:helix.gtm_id }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>{{ /if }}
+{{ template_content }}
+</body>
+</html>
