@@ -17,6 +17,7 @@ body{margin:0;background:#14112B}
 a{color:#9A86FF}a:hover{color:#C4B8FF}
 h1,h2,h3{font-family:Rubik,system-ui,sans-serif}
 input,select{font-family:inherit}
+[aria-invalid="true"]{border-color:#E5484D!important;outline:1px solid #E5484D}
 </style>
 <style>html{scroll-behavior:smooth}*{box-sizing:border-box}@media (max-width:640px){h1{font-size:40px!important}h2{font-size:30px!important}}</style>
 </head>
@@ -52,24 +53,21 @@ input,select{font-family:inherit}
 <div id="signup-form-wrap">
 <h2 style="margin: 0; font-size: 26px; font-weight: 700">Join the waitlist</h2>
 <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5E5A75">Register now and we will email your sign-up link and setup guide on launch day. The first 10 to register get access straight away, free for 3 months.</p>
-<!-- Connect this form: set action to your Statamic/HubSpot form endpoint -->
-<form id="signup-form" action="#" method="post" style="display: flex; flex-direction: column; gap: 16px; margin-top: 24px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">First name<input required name="first_name" autocomplete="given-name" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
-<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Last name<input required name="last_name" autocomplete="family-name" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
-</div>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Work email<input required type="email" name="email" autocomplete="email" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Company<input required name="company" autocomplete="organization" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
-<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Job title<input name="job_title" autocomplete="organization-title" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
-</div>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Microsoft 365 users
-<select required name="users" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B; background: #FFFFFF">
+<!-- Sales Insights form: posts to https://t.helix365.io/f/helix-waitlist (script at the bottom of the page) -->
+<form id="si-helix-waitlist" style="display: flex; flex-direction: column; gap: 16px; margin-top: 24px">
+<label for="f-email_address" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Work email<input id="f-email_address" type="email" name="email_address" required autocomplete="email" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
+<label for="f-company_name" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Company name<input id="f-company_name" type="text" name="company_name" required autocomplete="organization" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
+<label for="f-number_of_users" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Microsoft 365 users
+<select id="f-number_of_users" name="number_of_users" required style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B; background: #FFFFFF">
 <option value="">Select</option><option>1 to 25</option><option>26 to 100</option><option>101 to 250</option><option>251 to 500</option><option>500+</option>
 </select></label>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #5E5A75"><input required type="checkbox" name="consent" style="width: 18px; height: 18px; margin: 2px 0 0; flex: none">I agree to Consider IT contacting me about Helix 365 and processing my details in line with the <a href="https://considerit.com/privacy-policy/" style="color: #5B3FD9">privacy policy</a>.</label>
+<label for="f-message" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Anything we should know? <span style="font-weight: 400; color: #5E5A75">(optional)</span><input id="f-message" type="text" name="message" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #5E5A75"><input type="checkbox" name="consent" value="1" style="width: 18px; height: 18px; margin: 2px 0 0; flex: none">I would like to hear from Helix 365 and Consider IT occasionally about IT and cyber security for businesses like mine. We will not pass your details to anyone else, and every email we send has a one click unsubscribe.</label>
+<div class="cf-turnstile" data-sitekey="YOUR-TURNSTILE-SITE-KEY"></div>
+<div style="position: absolute; left: -9999px" aria-hidden="true"><label>Website<input type="text" name="si_website" tabindex="-1" autocomplete="off"></label></div>
 <button type="submit" style="min-height: 52px; border: 0; border-radius: 8px; background: #5B3FD9; color: #FFFFFF; font-size: 17px; font-weight: 500; cursor: pointer; font-family: inherit">Join the waitlist</button>
-<p style="margin: 0; font-size: 13px; color: #5E5A75; text-align: center">No payment details needed. Takes under a minute.</p>
+<p data-si-message role="status" style="margin: 0; font-size: 14px; line-height: 1.5; color: #B42A35; text-align: center"></p>
+<p style="margin: 0; font-size: 13px; color: #5E5A75; text-align: center">No payment details needed. By joining you agree to our <a href="https://considerit.com/privacy-policy/" style="color: #5B3FD9">privacy policy</a>.</p>
 </form>
 </div>
 <div id="signup-success" hidden>
@@ -231,15 +229,71 @@ input,select{font-family:inherit}
 </div>
 </footer>
 </div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
-// Placeholder behaviour: shows the thank-you message.
-// Once the form action points at your real form endpoint, remove this script
-// (or replace it with an AJAX submit to that endpoint).
-document.getElementById('signup-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  document.getElementById('signup-form-wrap').hidden = true;
-  document.getElementById('signup-success').hidden = false;
-});
+// Sends the waitlist form to Sales Insights. Based on the "Anywhere else"
+// snippet from the Sales Insights form page.
+(function () {
+  var endpoint = 'https://t.helix365.io/f/helix-waitlist';
+  var form = document.getElementById('si-helix-waitlist');
+  var message = form.querySelector('[data-si-message]');
+  var button = form.querySelector('button[type="submit"]');
+  var startedAt = null;
+
+  // The bot timer starts from a server timestamp, because this page is cached.
+  fetch(endpoint + '/token', { credentials: 'include' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { startedAt = d.si_started_at; })
+    .catch(function () {});
+
+  function showSuccess() {
+    document.getElementById('signup-form-wrap').hidden = true;
+    document.getElementById('signup-success').hidden = false;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'waitlist_signup' });
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var data = Object.fromEntries(new FormData(form).entries());
+    if (startedAt) { data.si_started_at = startedAt; }
+    data.page_url = window.location.href;
+    message.textContent = '';
+    button.disabled = true;
+    button.textContent = 'Sending...';
+
+    fetch(endpoint, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
+      .then(function (r) {
+        var errors = r.body.errors || {};
+        Array.prototype.forEach.call(form.elements, function (el) {
+          if (!el.name) { return; }
+          if (errors[el.name]) { el.setAttribute('aria-invalid', 'true'); } else { el.removeAttribute('aria-invalid'); }
+        });
+        if (r.ok) {
+          form.reset();
+          if (r.body.redirect) { window.location.href = r.body.redirect; return; }
+          showSuccess();
+          return;
+        }
+        message.textContent = r.body.message || 'Please check the form and try again.';
+        if (window.turnstile) { window.turnstile.reset(); }
+      })
+      .catch(function () {
+        message.textContent = 'Sorry, that did not send. Please email hello@helix365.io.';
+        if (window.turnstile) { window.turnstile.reset(); }
+      })
+      .then(function () {
+        button.disabled = false;
+        button.textContent = 'Join the waitlist';
+      });
+  });
+})();
 </script>
 </body>
 </html>
