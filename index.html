@@ -63,7 +63,7 @@ input,select{font-family:inherit}
 </select></label>
 <label for="f-message" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Anything we should know? <span style="font-weight: 400; color: #5E5A75">(optional)</span><input id="f-message" type="text" name="message" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #5E5A75"><input type="checkbox" name="consent" value="1" style="width: 18px; height: 18px; margin: 2px 0 0; flex: none">I would like to hear from Helix 365 and Consider IT occasionally about IT and cyber security for businesses like mine. We will not pass your details to anyone else, and every email we send has a one click unsubscribe.</label>
-<div class="cf-turnstile" data-sitekey="YOUR-TURNSTILE-SITE-KEY"></div>
+<div id="si-turnstile"></div>
 <div style="position: absolute; left: -9999px" aria-hidden="true"><label>Website<input type="text" name="si_website" tabindex="-1" autocomplete="off"></label></div>
 <button type="submit" style="min-height: 52px; border: 0; border-radius: 8px; background: #5B3FD9; color: #FFFFFF; font-size: 17px; font-weight: 500; cursor: pointer; font-family: inherit">Join the waitlist</button>
 <p data-si-message role="status" style="margin: 0; font-size: 14px; line-height: 1.5; color: #B42A35; text-align: center"></p>
@@ -229,7 +229,7 @@ input,select{font-family:inherit}
 </div>
 </footer>
 </div>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
 <script>
 // Sends the waitlist form to Sales Insights. Based on the "Anywhere else"
 // snippet from the Sales Insights form page.
@@ -239,6 +239,19 @@ input,select{font-family:inherit}
   var message = form.querySelector('[data-si-message]');
   var button = form.querySelector('button[type="submit"]');
   var startedAt = null;
+  var widgetId = null;
+
+  // Turnstile, rendered explicitly so this form's widget can be reset after
+  // each attempt (tokens are single use and the page stays open).
+  window.onTurnstileLoad = function () {
+    widgetId = window.turnstile.render('#si-turnstile', {
+      sitekey: '0x4AAAAAAGc5TCn37YdE38oW',
+      action: 'helix-waitlist'
+    });
+  };
+  function resetTurnstile() {
+    if (window.turnstile && widgetId !== null) { window.turnstile.reset(widgetId); }
+  }
 
   // The bot timer starts from a server timestamp, because this page is cached.
   fetch(endpoint + '/token', { credentials: 'include' })
@@ -282,11 +295,11 @@ input,select{font-family:inherit}
           return;
         }
         message.textContent = r.body.message || 'Please check the form and try again.';
-        if (window.turnstile) { window.turnstile.reset(); }
+        resetTurnstile();
       })
       .catch(function () {
         message.textContent = 'Sorry, that did not send. Please email hello@helix365.io.';
-        if (window.turnstile) { window.turnstile.reset(); }
+        resetTurnstile();
       })
       .then(function () {
         button.disabled = false;
