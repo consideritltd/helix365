@@ -69,7 +69,7 @@ input,select{font-family:inherit}
 [aria-invalid="true"]{border-color:#E5484D!important;outline:1px solid #E5484D}
 </style>
 <style>
-#cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:560px;margin:0 auto;background:#14112B;color:#FFFFFF;border:1px solid #3D3666;border-radius:16px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.45);font-family:Rubik,system-ui,sans-serif}
+#cookie-banner{position:fixed;right:24px;bottom:24px;z-index:1000;width:420px;max-width:calc(100% - 32px);margin:0;background:#14112B;color:#FFFFFF;border:1px solid #3D3666;border-radius:16px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.45);font-family:Rubik,system-ui,sans-serif}
 #cookie-banner h2{margin:0;font-size:18px!important;font-weight:700}
 #cookie-banner p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#CFCAE6}
 #cookie-banner a{color:#9A86FF}
@@ -83,6 +83,7 @@ input,select{font-family:inherit}
 .cb-option input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#5B3FD9}
 .cb-option strong{font-weight:500;color:#FFFFFF}
 .cb-option span{color:#CFCAE6}
+@media (max-width:480px){#cookie-banner{right:16px;bottom:16px}}
 .cookie-settings-link{background:none;border:0;padding:0;color:#9A86FF;font:inherit;cursor:pointer;text-decoration:underline}
 </style>
 <style>html{scroll-behavior:smooth}*{box-sizing:border-box}@media (max-width:640px){h1{font-size:40px!important}h2{font-size:30px!important}}</style>
