@@ -2,6 +2,55 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>
+// Cookie consent (UK PECR / Google Consent Mode v2).
+// Nothing optional runs until the visitor opts in. Set GTM_ID to the
+// helix365.io Tag Manager container (GTM-XXXXXXX) to switch tracking on.
+window.HELIX_GTM_ID = '';
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
+  wait_for_update: 500
+});
+window.helixConsent = (function () {
+  var KEY = 'helix_cookie_consent', VERSION = 1, gtmLoaded = false;
+  function read() {
+    try { var c = JSON.parse(localStorage.getItem(KEY)); return c && c.v === VERSION ? c : null; } catch (e) { return null; }
+  }
+  function apply(c) {
+    gtag('consent', 'update', {
+      analytics_storage: c.analytics ? 'granted' : 'denied',
+      ad_storage: c.marketing ? 'granted' : 'denied',
+      ad_user_data: c.marketing ? 'granted' : 'denied',
+      ad_personalization: c.marketing ? 'granted' : 'denied'
+    });
+    if ((c.analytics || c.marketing) && window.HELIX_GTM_ID && !gtmLoaded) {
+      gtmLoaded = true;
+      dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var j = document.createElement('script');
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(window.HELIX_GTM_ID);
+      document.head.appendChild(j);
+    }
+  }
+  var current = read();
+  if (current) { apply(current); }
+  return {
+    get: function () { return current; },
+    allowsTracking: function () { return !!(current && (current.analytics || current.marketing)); },
+    save: function (analytics, marketing) {
+      var withdrawn = current && ((current.analytics && !analytics) || (current.marketing && !marketing));
+      current = { v: VERSION, analytics: !!analytics, marketing: !!marketing, at: new Date().toISOString() };
+      try { localStorage.setItem(KEY, JSON.stringify(current)); } catch (e) {}
+      apply(current);
+      // Scripts already loaded cannot be unloaded, so reload after a withdrawal.
+      if (withdrawn) { window.location.reload(); }
+    }
+  };
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helix 365 | Microsoft 365 security, every day of the year</title>
 <meta property="og:type" content="website">
@@ -18,6 +67,23 @@ a{color:#9A86FF}a:hover{color:#C4B8FF}
 h1,h2,h3{font-family:Rubik,system-ui,sans-serif}
 input,select{font-family:inherit}
 [aria-invalid="true"]{border-color:#E5484D!important;outline:1px solid #E5484D}
+</style>
+<style>
+#cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:560px;margin:0 auto;background:#14112B;color:#FFFFFF;border:1px solid #3D3666;border-radius:16px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.45);font-family:Rubik,system-ui,sans-serif}
+#cookie-banner h2{margin:0;font-size:18px!important;font-weight:700}
+#cookie-banner p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#CFCAE6}
+#cookie-banner a{color:#9A86FF}
+.cb-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cb-btn{flex:1 1 140px;min-height:44px;border-radius:8px;font:500 15px Rubik,system-ui,sans-serif;cursor:pointer;padding:0 16px}
+.cb-primary{background:#5B3FD9;color:#FFFFFF;border:1px solid #5B3FD9}
+.cb-secondary{background:transparent;color:#FFFFFF;border:1px solid #9A86FF}
+.cb-link{flex:1 1 100%;background:none;border:0;color:#9A86FF;font:500 14px Rubik,system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px}
+.cb-option{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #2E2852;font-size:14px;line-height:1.5}
+.cb-option:first-of-type{margin-top:14px}
+.cb-option input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#5B3FD9}
+.cb-option strong{font-weight:500;color:#FFFFFF}
+.cb-option span{color:#CFCAE6}
+.cookie-settings-link{background:none;border:0;padding:0;color:#9A86FF;font:inherit;cursor:pointer;text-decoration:underline}
 </style>
 <style>html{scroll-behavior:smooth}*{box-sizing:border-box}@media (max-width:640px){h1{font-size:40px!important}h2{font-size:30px!important}}</style>
 </head>
@@ -222,7 +288,7 @@ input,select{font-family:inherit}
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between">
 <span>Helix 365 is a product of Consider IT Limited.</span>
-<span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://considerit.com/privacy-policy/">Privacy policy</a><a href="https://considerit.com/terms-conditions/">Terms and conditions</a><a href="https://considerit.com/">considerit.com</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://considerit.com/privacy-policy/">Privacy policy</a><a href="https://considerit.com/terms-conditions/">Terms and conditions</a><button type="button" class="cookie-settings-link" onclick="window.showCookieBanner(true)">Cookie settings</button><a href="https://considerit.com/">considerit.com</a></span>
 </div>
 <p style="margin: 0; font-size: 13px; color: #8C86AD">Consider IT Limited is registered in Scotland, company number SC320341. Registered office: Waterview House, 37 Shore, Edinburgh, EH6 6QU. VAT number: GB 930 1862 42. Phone: <a href="tel:+441315100110">+44 131 510 0110</a>.</p>
 <p style="margin: 0; font-size: 13px; color: #8C86AD">&copy; 2026 Consider IT Limited. All rights reserved.</p>
@@ -254,7 +320,7 @@ input,select{font-family:inherit}
   }
 
   // The bot timer starts from a server timestamp, because this page is cached.
-  fetch(endpoint + '/token', { credentials: 'include' })
+  fetch(endpoint + '/token', { credentials: window.helixConsent.allowsTracking() ? 'include' : 'omit' })
     .then(function (r) { return r.json(); })
     .then(function (d) { startedAt = d.si_started_at; })
     .catch(function () {});
@@ -277,7 +343,7 @@ input,select{font-family:inherit}
 
     fetch(endpoint, {
       method: 'POST',
-      credentials: 'include',
+      credentials: window.helixConsent.allowsTracking() ? 'include' : 'omit',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     })
@@ -306,6 +372,51 @@ input,select{font-family:inherit}
         button.textContent = 'Join the waitlist';
       });
   });
+})();
+</script>
+<div id="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cb-title" hidden>
+<h2 id="cb-title">Cookies on helix365.io</h2>
+<p>We use essential cookies to make this site work and protect the sign-up form from spam. With your permission, we would also like to use analytics cookies to understand how people use the site, and marketing cookies to measure our advertising. See our <a href="https://considerit.com/privacy-policy/">privacy policy</a>.</p>
+<div id="cb-options" hidden>
+<label class="cb-option"><input type="checkbox" checked disabled><div><strong>Essential</strong><br><span>Always on. Needed for the site and the sign-up form's spam protection (Cloudflare Turnstile).</span></div></label>
+<label class="cb-option"><input type="checkbox" id="cb-analytics"><div><strong>Analytics</strong><br><span>Help us understand which pages people visit and how they find us (Google Analytics).</span></div></label>
+<label class="cb-option"><input type="checkbox" id="cb-marketing"><div><strong>Marketing</strong><br><span>Measure our adverts and link sign-ups to the pages people read first (Google Ads, LinkedIn, Sales Insights).</span></div></label>
+</div>
+<div class="cb-actions">
+<button type="button" class="cb-btn cb-primary" data-cb="accept">Accept all</button>
+<button type="button" class="cb-btn cb-secondary" data-cb="reject">Reject all</button>
+<button type="button" class="cb-btn cb-secondary" data-cb="save" hidden>Save choices</button>
+<button type="button" class="cb-link" data-cb="manage">Manage preferences</button>
+</div>
+</div>
+<script>
+(function () {
+  var banner = document.getElementById('cookie-banner');
+  var options = document.getElementById('cb-options');
+  var analytics = document.getElementById('cb-analytics');
+  var marketing = document.getElementById('cb-marketing');
+  var saveBtn = banner.querySelector('[data-cb="save"]');
+  var manageBtn = banner.querySelector('[data-cb="manage"]');
+
+  function close() { banner.hidden = true; }
+  window.showCookieBanner = function (manage) {
+    var c = window.helixConsent.get();
+    analytics.checked = !!(c && c.analytics);
+    marketing.checked = !!(c && c.marketing);
+    options.hidden = !manage;
+    saveBtn.hidden = !manage;
+    manageBtn.hidden = !!manage;
+    banner.hidden = false;
+    banner.querySelector('[data-cb="accept"]').focus();
+  };
+  banner.addEventListener('click', function (e) {
+    var action = e.target.getAttribute('data-cb');
+    if (action === 'accept') { window.helixConsent.save(true, true); close(); }
+    if (action === 'reject') { window.helixConsent.save(false, false); close(); }
+    if (action === 'save') { window.helixConsent.save(analytics.checked, marketing.checked); close(); }
+    if (action === 'manage') { window.showCookieBanner(true); }
+  });
+  if (!window.helixConsent.get()) { window.showCookieBanner(false); }
 })();
 </script>
 </body>
