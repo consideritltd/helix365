@@ -104,21 +104,54 @@ input,select{font-family:inherit}
 </div>
 </header>
 <main style="font-family: Rubik, system-ui, sans-serif; color: #14112B; background: #FFFFFF">
-<section id="top" style="background: #14112B; color: #FFFFFF; padding: 40px 24px 104px">
+<section id="top" style="background: #14112B; color: #FFFFFF; padding: 40px 24px 96px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 460px; min-width: 0">
 <div style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px; background: #241F45; color: #9A86FF; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Coming in January</div>
 <h1 style="margin: 24px 0 0; font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">See your Microsoft 365 security posture, and what to fix next.</h1>
 <p style="margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #CFCAE6; max-width: 560px">Your Secure Score, a clear baseline, who can reach your SharePoint files, and board-ready reports. Helix 365 only ever reads your tenant, and never changes a thing.</p>
-<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#signup" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; font-weight: 500; font-size: 16px; text-decoration: none; background: #5B3FD9; color: #FFFFFF">Join the waitlist</a>
-<a href="#pricing" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; font-weight: 500; font-size: 16px; text-decoration: none; border: 1px solid #9A86FF; color: #FFFFFF">See pricing</a>
+<div style="margin-top: 28px; display: flex; gap: 16px; align-items: flex-start; padding: 20px 24px; border-radius: 12px; background: #5B3FD9; max-width: 520px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"></path></svg>
+<div><div style="font-weight: 700; font-size: 18px">Founding offer: 3 months free</div><div style="font-size: 15px; line-height: 1.5; margin-top: 4px">The first 10 organisations to sign up get their first 3 months of Helix 365 free.</div></div>
 </div>
-<p style="margin: 16px 0 0; font-size: 15px; color: #A9A3C9"><span style="color: #2BD9A0; font-weight: 500">Founding offer:</span> the first 10 organisations to join get their first 3 months free.</p>
+<p style="margin: 20px 0 0; font-size: 15px; color: #A9A3C9">£300 a month after launch. <a href="#pricing" style="color: #9A86FF">See pricing</a></p>
 </div>
-<figure style="flex: 1 1 520px; min-width: 0; margin: 0">
-<img src="images/screens/dashboard.webp" alt="The Helix 365 posture dashboard for a fictional housing trust: Secure Score 38%, at risk, up 14 points in 90 days, with the 90-day trend, scores by category and the top findings." style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #E2E0EE; box-shadow: 0 24px 60px rgba(20,17,43,0.18); background: #FFFFFF; border-color: #2E2852">
-<figcaption style="margin-top: 10px; font-size: 13px; color: #A9A3C9">The Helix 365 dashboard. Demo data from a fictional organisation.</figcaption>
+<div id="signup" style="flex: 1 1 400px; min-width: 0; max-width: 520px; background: #FFFFFF; color: #14112B; border-radius: 16px; padding: 32px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(0,0,0,0.35)">
+<div id="signup-form-wrap">
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">Join the waitlist</h2>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5E5A75">Takes under a minute. No payment details needed.</p>
+<!-- Sales Insights form: posts to https://t.helix365.io/f/helix-waitlist (script at the bottom of the page) -->
+<form id="si-helix-waitlist" style="display: flex; flex-direction: column; gap: 16px; margin-top: 24px">
+<label for="f-email_address" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Work email<input id="f-email_address" type="email" name="email_address" required autocomplete="email" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
+<label for="f-company_name" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Company name<input id="f-company_name" type="text" name="company_name" required autocomplete="organization" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
+<label for="f-number_of_users" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Microsoft 365 users
+<select id="f-number_of_users" name="number_of_users" required style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B; background: #FFFFFF">
+<option value="">Select</option><option>1 to 25</option><option>26 to 100</option><option>101 to 250</option><option>251 to 500</option><option>500+</option>
+</select></label>
+<label for="f-message" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Anything we should know? <span style="font-weight: 400; color: #5E5A75">(optional)</span><input id="f-message" type="text" name="message" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #5E5A75"><input type="checkbox" name="consent" value="1" style="width: 18px; height: 18px; margin: 2px 0 0; flex: none">I would like to hear from Helix 365 and Consider IT occasionally about IT and cyber security for businesses like mine. We will not pass your details to anyone else, and every email we send has a one click unsubscribe.</label>
+<div id="si-turnstile"></div>
+<div style="position: absolute; left: -9999px" aria-hidden="true"><label>Website<input type="text" name="si_website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" style="min-height: 52px; border: 0; border-radius: 8px; background: #5B3FD9; color: #FFFFFF; font-size: 17px; font-weight: 500; cursor: pointer; font-family: inherit">Join the waitlist</button>
+<p data-si-message role="status" style="margin: 0; font-size: 14px; line-height: 1.5; color: #B42A35; text-align: center"></p>
+<p style="margin: 0; font-size: 13px; color: #5E5A75; text-align: center">By joining you agree to our <a href="https://considerit.com/privacy-policy/" style="color: #5B3FD9">privacy policy</a>.</p>
+</form>
+</div>
+<div id="signup-success" hidden>
+<div style="padding: 24px 0; text-align: center">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0B7A57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Success"><circle cx="12" cy="12" r="10"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+<h2 style="margin: 16px 0 0; font-size: 26px; font-weight: 700">You are on the list</h2>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5E5A75">Thanks for registering. We will email your sign-up link and setup guide when we launch in January. If you are one of the first 10, your first 3 months are on us.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section style="padding: 80px 24px 24px; background: #FFFFFF">
+<div style="max-width: 1100px; margin: 0 auto">
+<figure style="margin: 0">
+<img src="images/screens/dashboard.webp" alt="The Helix 365 posture dashboard for a fictional housing trust: Secure Score 38%, at risk, up 14 points in 90 days, with the 90-day trend, scores by category and the top findings." style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #E2E0EE; box-shadow: 0 24px 60px rgba(20,17,43,0.18); background: #FFFFFF">
+<figcaption style="margin-top: 10px; font-size: 13px; color: #5E5A75">The Helix 365 dashboard. Demo data from a fictional organisation.</figcaption>
 </figure>
 </div>
 </section>
@@ -232,46 +265,12 @@ END MARKETPLACE ROW -->
 </div>
 </div>
 </section>
-<section style="padding: 96px 24px; background: #14112B; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 420px; min-width: 0">
+<section style="padding: 96px 24px; background: #14112B; color: #FFFFFF; text-align: center">
+<div style="max-width: 760px; margin: 0 auto">
 <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #9A86FF">Coming in January</div>
 <h2 style="margin: 12px 0 0; font-size: 40px; line-height: 1.15; font-weight: 700">See your posture in minutes</h2>
-<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: #CFCAE6">Join the waitlist and we will email your sign-up link and setup guide when we launch in January. No payment details needed.</p>
-<div style="margin-top: 28px; display: flex; gap: 16px; align-items: flex-start; padding: 20px 24px; border-radius: 12px; background: #5B3FD9; max-width: 520px">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"></path></svg>
-<div><div style="font-weight: 700; font-size: 18px">Founding offer: 3 months free</div><div style="font-size: 15px; line-height: 1.5; margin-top: 4px">The first 10 organisations to sign up get their first 3 months of Helix 365 free.</div></div>
-</div>
-</div>
-<div id="signup" style="flex: 1 1 400px; min-width: 0; max-width: 520px; background: #FFFFFF; color: #14112B; border-radius: 16px; padding: 32px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(0,0,0,0.35)">
-<div id="signup-form-wrap">
-<h2 style="margin: 0; font-size: 26px; font-weight: 700">Join the waitlist</h2>
-<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5E5A75">Takes under a minute. No payment details needed.</p>
-<!-- Sales Insights form: posts to https://t.helix365.io/f/helix-waitlist (script at the bottom of the page) -->
-<form id="si-helix-waitlist" style="display: flex; flex-direction: column; gap: 16px; margin-top: 24px">
-<label for="f-email_address" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Work email<input id="f-email_address" type="email" name="email_address" required autocomplete="email" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
-<label for="f-company_name" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Company name<input id="f-company_name" type="text" name="company_name" required autocomplete="organization" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
-<label for="f-number_of_users" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Microsoft 365 users
-<select id="f-number_of_users" name="number_of_users" required style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B; background: #FFFFFF">
-<option value="">Select</option><option>1 to 25</option><option>26 to 100</option><option>101 to 250</option><option>251 to 500</option><option>500+</option>
-</select></label>
-<label for="f-message" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Anything we should know? <span style="font-weight: 400; color: #5E5A75">(optional)</span><input id="f-message" type="text" name="message" style="min-height: 44px; padding: 0 12px; border: 1px solid #CFCBE0; border-radius: 8px; font-size: 15px; color: #14112B"></label>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #5E5A75"><input type="checkbox" name="consent" value="1" style="width: 18px; height: 18px; margin: 2px 0 0; flex: none">I would like to hear from Helix 365 and Consider IT occasionally about IT and cyber security for businesses like mine. We will not pass your details to anyone else, and every email we send has a one click unsubscribe.</label>
-<div id="si-turnstile"></div>
-<div style="position: absolute; left: -9999px" aria-hidden="true"><label>Website<input type="text" name="si_website" tabindex="-1" autocomplete="off"></label></div>
-<button type="submit" style="min-height: 52px; border: 0; border-radius: 8px; background: #5B3FD9; color: #FFFFFF; font-size: 17px; font-weight: 500; cursor: pointer; font-family: inherit">Join the waitlist</button>
-<p data-si-message role="status" style="margin: 0; font-size: 14px; line-height: 1.5; color: #B42A35; text-align: center"></p>
-<p style="margin: 0; font-size: 13px; color: #5E5A75; text-align: center">By joining you agree to our <a href="https://considerit.com/privacy-policy/" style="color: #5B3FD9">privacy policy</a>.</p>
-</form>
-</div>
-<div id="signup-success" hidden>
-<div style="padding: 24px 0; text-align: center">
-<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0B7A57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Success"><circle cx="12" cy="12" r="10"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
-<h2 style="margin: 16px 0 0; font-size: 26px; font-weight: 700">You are on the list</h2>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5E5A75">Thanks for registering. We will email your sign-up link and setup guide when we launch in January. If you are one of the first 10, your first 3 months are on us.</p>
-</div>
-</div>
-</div>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: #CFCAE6">Join the waitlist and we will email your sign-up link and setup guide when we launch. The first 10 organisations get their first 3 months free.</p>
+<a href="#signup" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; font-weight: 500; font-size: 16px; text-decoration: none; margin-top: 28px; background: #5B3FD9; color: #FFFFFF">Join the waitlist</a>
 </div>
 </section>
 <section style="padding: 96px 24px; background: #FFFFFF">
